@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 import joblib
@@ -28,16 +27,44 @@ st.set_page_config(
     layout="centered"
 )
 
+st.markdown("""
+<style>
+    .block-container {padding-top: 2rem; padding-bottom: 2rem; max-width: 900px;}
+    h1 {color: #17365D; padding-bottom: 0.15rem;}
+    .stButton > button, .stFormSubmitButton > button {
+        background-color: #176B87;
+        color: white;
+        border: 0;
+        border-radius: 8px;
+        padding: 0.55rem 1.1rem;
+        font-weight: 600;
+    }
+    .stButton > button:hover, .stFormSubmitButton > button:hover {
+        background-color: #12566D;
+        color: white;
+        border: 0;
+    }
+    div[data-testid="stForm"] {
+        border: 1px solid #D9E4EC;
+        border-radius: 12px;
+        padding: 1.2rem;
+        background-color: rgba(240, 247, 250, 0.45);
+    }
+    div[data-testid="stAlert"] {border-radius: 10px;}
+</style>
+""", unsafe_allow_html=True)
+
 st.title("💳 Credit Scoring System")
-st.write("Enter customer details to predict credit risk.")
+st.caption("Machine learning-based credit risk prediction")
+st.write("Enter customer details below to predict credit risk.")
 
 with st.form("credit_form"):
 
-    st.subheader("Customer Details")
+    st.subheader("🧾 Customer Details")
 
     customer = {}
 
-    st.write("Categorical Attributes")
+    st.markdown("**Categorical Details**")
 
     for col in categorical_cols:
         options = sorted(df[col].dropna().unique().tolist(), key=str)
@@ -46,7 +73,7 @@ with st.form("credit_form"):
             options
         )
 
-    st.write("Numerical Attributes")
+    st.markdown("**Numerical Details**")
 
     for col in numerical_cols:
         customer[col] = st.number_input(
@@ -66,7 +93,7 @@ if submit:
     processed_data = preprocessor.transform(input_data)
     prediction = model.predict(processed_data)
 
-    st.subheader("Prediction Result")
+    st.subheader("📌 Prediction Result")
 
     if prediction[0] == 1:
         st.success("GOOD CREDIT")
@@ -76,6 +103,7 @@ if submit:
         st.write("Predicted Credit Class: 2")
         st.divider()
 
+st.divider()
 st.header("📊 Model Performance Comparison")
 
 performance = pd.DataFrame({
@@ -91,8 +119,6 @@ st.bar_chart(
     performance.set_index("Model")
 )
 
-st.subheader("Model Accuracy")
+st.subheader("Model Accuracy Summary")
 
 st.dataframe(performance, hide_index=True)
-
-
