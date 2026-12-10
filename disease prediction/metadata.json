@@ -1,0 +1,44 @@
+{
+    "best_model": "Logistic Regression",
+    "evaluation_metrics": {
+        "Accuracy": 0.99,
+        "Precision": 0.990059740301174,
+        "Recall": 0.99,
+        "F1-Score": 0.9900100136874339,
+        "ROC-AUC": 0.9996825331747781
+    },
+    "feature_names": [
+        "age",
+        "bmi",
+        "glucose_level",
+        "blood_pressure_systolic",
+        "blood_pressure_diastolic",
+        "cholesterol_total",
+        "hemoglobin_a1c",
+        "wbc_count",
+        "gender_Female",
+        "gender_Male",
+        "fatigue_level",
+        "frequent_urination",
+        "unexplained_weight_loss",
+        "chest_discomfort",
+        "blurred_vision"
+    ],
+    "feature_importances": {
+        "hemoglobin_a1c": 0.13854219433678572,
+        "glucose_level": 0.11327838664202113,
+        "frequent_urination": 0.10304872827280262,
+        "chest_discomfort": 0.10124221235086572,
+        "blood_pressure_systolic": 0.09394669500507333,
+        "blurred_vision": 0.0839120766664343,
+        "blood_pressure_diastolic": 0.07099912714460693,
+        "cholesterol_total": 0.06805137653223736,
+        "age": 0.06205759611509395,
+        "bmi": 0.06022828164910847,
+        "unexplained_weight_loss": 0.05132731968048907,
+        "fatigue_level": 0.042238227127792606,
+        "gender_Female": 0.0058348526956115525,
+        "gender_Male": 0.0027631431367268,
+        "wbc_count": 0.002529782644350561
+    }
+}

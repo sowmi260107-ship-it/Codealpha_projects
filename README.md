@@ -131,5 +131,9 @@ GitHub: https://github.com/sowmi260107-ship-it
 
 ---
 
+## Disease Prediction Project
+
+The [Disease Prediction](disease%20prediction/) project provides a synthetic medical risk screening interface with FastAPI and Streamlit.
+
 ⭐ If you find this project interesting, feel free to explore the repository!
 

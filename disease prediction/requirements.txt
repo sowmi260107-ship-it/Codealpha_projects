@@ -1,0 +1,13 @@
+faker
+pandas
+numpy
+scikit-learn
+xgboost
+fastapi
+uvicorn
+streamlit
+requests
+matplotlib
+seaborn
+joblib
+tabulate
